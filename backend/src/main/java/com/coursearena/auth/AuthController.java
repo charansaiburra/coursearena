@@ -5,7 +5,9 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -70,5 +72,14 @@ public class AuthController {
 
         String token = jwtService.generateToken(user.getEmail(), Map.of("name", user.getName()));
         return new AuthResponse(token, "Bearer", user.getEmail(), user.getName());
+    }
+
+    @GetMapping("/me")
+    public AuthResponse currentUser(Authentication authentication) {
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        return new AuthResponse(null, "Bearer", user.getEmail(), user.getName());
     }
 }
