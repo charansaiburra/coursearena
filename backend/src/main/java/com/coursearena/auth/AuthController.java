@@ -20,10 +20,14 @@ import com.coursearena.auth.dto.RegisterRequest;
 import com.coursearena.user.User;
 import com.coursearena.user.UserRepository;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Authentication", description = "Authentication and current-user operations")
 public class AuthController {
 
     private final UserRepository userRepository;
@@ -74,6 +78,7 @@ public class AuthController {
         return new AuthResponse(token, "Bearer", user.getEmail(), user.getName());
     }
 
+    @Operation(summary = "Get current authenticated user", security = @SecurityRequirement(name = "bearerAuth"))
     @GetMapping("/me")
     public AuthResponse currentUser(Authentication authentication) {
         String email = authentication.getName();
