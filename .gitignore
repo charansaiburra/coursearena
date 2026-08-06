@@ -1,5 +1,6 @@
 # Java / Spring Boot
 backend/target/
+.mvn/repository/
 *.class
 *.jar
 *.war
