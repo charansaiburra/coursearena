@@ -51,10 +51,14 @@ class LessonControllerIntegrationTest {
     private EnrollmentRepository enrollmentRepository;
 
     @Autowired
+    private com.coursearena.progress.LessonProgressRepository progressRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void setUp() {
+        progressRepository.deleteAll();
         lessonRepository.deleteAll();
         enrollmentRepository.deleteAll();
         courseRepository.deleteAll();
