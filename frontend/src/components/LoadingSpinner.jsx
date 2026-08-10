@@ -8,12 +8,12 @@ export const LoadingSpinner = ({ text = 'Loading...' }) => {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: '200px',
+      minHeight: '220px',
       gap: '1rem',
-      color: 'var(--text-secondary)'
+      color: 'var(--text-muted)'
     }}>
-      <Loader2 className="animate-spin" size={36} style={{ color: 'var(--accent-indigo)' }} />
-      <span>{text}</span>
+      <Loader2 className="animate-spin" size={36} style={{ color: 'var(--accent-orange)' }} />
+      <span style={{ fontSize: '0.95rem', fontWeight: 600 }}>{text}</span>
     </div>
   );
 };

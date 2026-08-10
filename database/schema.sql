@@ -44,6 +44,8 @@ CREATE TABLE courses (
     title VARCHAR(200) NOT NULL,
     slug VARCHAR(220) NOT NULL,
     description TEXT NOT NULL,
+    category VARCHAR(100) NULL,
+    difficulty VARCHAR(50) NULL,
     thumbnail_url VARCHAR(2048) NULL,
     is_published BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

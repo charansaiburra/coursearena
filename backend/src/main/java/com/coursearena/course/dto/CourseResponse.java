@@ -8,7 +8,9 @@ public record CourseResponse(
         String slug,
         String description,
         String thumbnailUrl,
-        Boolean published
+        Boolean published,
+        String category,
+        String difficulty
 ) {
     public static CourseResponse fromEntity(Course course) {
         return new CourseResponse(
@@ -17,7 +19,9 @@ public record CourseResponse(
                 course.getSlug(),
                 course.getDescription(),
                 course.getThumbnailUrl(),
-                course.getPublished()
+                course.getPublished(),
+                course.getCategory(),
+                course.getDifficulty()
         );
     }
 }

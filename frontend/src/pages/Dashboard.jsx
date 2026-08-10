@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../services/api';
+import SectionHeader from '../components/SectionHeader';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ProgressBar from '../components/ProgressBar';
 import {
-  LayoutDashboard,
   BookOpen,
   CheckCircle,
   Award,
   ArrowRight,
   TrendingUp,
-  User,
   Sparkles
 } from 'lucide-react';
 
@@ -35,10 +34,10 @@ export const Dashboard = () => {
     fetchDashboard();
   }, []);
 
-  if (loading) return <LoadingSpinner text="Generating Your Student Dashboard..." />;
+  if (loading) return <LoadingSpinner text="Loading Student Dashboard..." />;
   if (error || !dashboard) {
     return (
-      <div className="glass-card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--danger)' }}>
+      <div className="ca-card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--danger)' }}>
         <h2>{error || 'Dashboard unavailable'}</h2>
       </div>
     );
@@ -54,25 +53,24 @@ export const Dashboard = () => {
   return (
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {/* Welcome Banner */}
-      <div className="glass-card glow-effect" style={{
+      <div className="ca-card" style={{
         padding: '2.5rem 2rem',
-        borderRadius: 'var(--radius-xl)',
-        background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.15) 100%)',
+        backgroundColor: 'var(--bg-card)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        position: 'relative',
-        overflow: 'hidden'
+        flexWrap: 'wrap',
+        gap: '1.5rem'
       }}>
         <div>
-          <div className="badge badge-accent" style={{ marginBottom: '0.5rem' }}>
-            <Sparkles size={14} /> Student Dashboard Overview
-          </div>
-          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: '#fff' }}>
+          <span className="badge badge-orange" style={{ marginBottom: '0.5rem' }}>
+            <Sparkles size={14} /> Student Dashboard
+          </span>
+          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
             Welcome back, {user ? user.name : 'Student'}! 👋
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '0.35rem' }}>
-            Track your course enrollments, lesson completions, and learning progress.
+          <p style={{ color: 'var(--accent-orange)', fontSize: '0.95rem', fontStyle: 'italic', fontWeight: 600, marginTop: '0.25rem' }}>
+            "Learn Today. Build Tomorrow."
           </p>
         </div>
 
@@ -89,91 +87,85 @@ export const Dashboard = () => {
         gap: '1.25rem'
       }}>
         {/* Metric 1 */}
-        <div className="glass-card" style={{ padding: '1.5rem', borderRadius: 'var(--radius-lg)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 600 }}>
+        <div className="ca-card" style={{ padding: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 700 }}>
               Enrolled Courses
             </span>
             <div style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '10px',
-              background: 'rgba(99, 102, 241, 0.15)',
+              width: '36px',
+              height: '36px',
+              borderRadius: 'var(--radius-sm)',
+              backgroundColor: 'var(--accent-orange-light)',
+              color: 'var(--accent-orange)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--accent-indigo)'
+              justifyContent: 'center'
             }}>
-              <BookOpen size={20} />
+              <BookOpen size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#fff' }}>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
             {totalEnrolledCourses}
           </div>
         </div>
 
         {/* Metric 2 */}
-        <div className="glass-card" style={{ padding: '1.5rem', borderRadius: 'var(--radius-lg)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 600 }}>
+        <div className="ca-card" style={{ padding: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 700 }}>
               Lessons Completed
             </span>
             <div style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '10px',
-              background: 'rgba(16, 185, 129, 0.15)',
+              width: '36px',
+              height: '36px',
+              borderRadius: 'var(--radius-sm)',
+              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+              color: '#34D399',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--success)'
+              justifyContent: 'center'
             }}>
-              <CheckCircle size={20} />
+              <CheckCircle size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#fff' }}>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
             {totalCompletedLessons}
           </div>
         </div>
 
         {/* Metric 3 */}
-        <div className="glass-card" style={{ padding: '1.5rem', borderRadius: 'var(--radius-lg)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 600 }}>
+        <div className="ca-card" style={{ padding: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 700 }}>
               Overall Completion Rate
             </span>
             <div style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '10px',
-              background: 'rgba(6, 182, 212, 0.15)',
+              width: '36px',
+              height: '36px',
+              borderRadius: 'var(--radius-sm)',
+              backgroundColor: 'var(--accent-orange-light)',
+              color: 'var(--accent-orange)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--accent-cyan)'
+              justifyContent: 'center'
             }}>
-              <TrendingUp size={20} />
+              <TrendingUp size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#fff' }}>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
             {overallPercentage}%
           </div>
         </div>
       </div>
 
-      {/* Active Course Progress Table / Grid */}
-      <div className="glass-card" style={{ padding: '2rem' }}>
-        <h2 style={{
-          fontSize: '1.3rem',
-          fontWeight: 700,
-          marginBottom: '1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem'
-        }}>
-          <Award size={20} color="var(--accent-indigo)" />
-          Course Progress Breakdown
-        </h2>
+      {/* Active Course Progress Breakdown */}
+      <div className="ca-card" style={{ padding: '2rem' }}>
+        <SectionHeader
+          title="Course Progress Breakdown"
+          subtitle="Detailed completion breakdown across your enrolled technologies."
+          badge="Learning Analytics"
+        />
 
         {enrolledCourses.length === 0 ? (
           <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
@@ -196,17 +188,17 @@ export const Dashboard = () => {
                   key={c.id || slug}
                   style={{
                     padding: '1.25rem',
-                    background: 'rgba(255, 255, 255, 0.02)',
+                    backgroundColor: 'var(--bg-black)',
                     border: '1px solid var(--border-color)',
-                    borderRadius: 'var(--radius-md)',
+                    borderRadius: 'var(--radius-sm)',
                     display: 'grid',
-                    gridTemplateColumns: '1fr 220px 140px',
+                    gridTemplateColumns: '1fr 200px 140px',
                     gap: '1.5rem',
                     alignItems: 'center'
                   }}
                 >
                   <div>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fff' }}>{title}</h3>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#FFFFFF' }}>{title}</h3>
                     <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                       {completed} of {total} lessons completed
                     </p>

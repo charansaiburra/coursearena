@@ -30,15 +30,23 @@ public class Course {
     @Column(name = "is_published", nullable = false)
     private Boolean published = true;
 
+    @Column(name = "category")
+    private String category;
+
+    @Column(name = "difficulty")
+    private String difficulty;
+
     public Course() {
     }
 
-    public Course(String title, String slug, String description, String thumbnailUrl, Boolean published) {
+    public Course(String title, String slug, String description, String thumbnailUrl, Boolean published, String category, String difficulty) {
         this.title = title;
         this.slug = slug;
         this.description = description;
         this.thumbnailUrl = thumbnailUrl;
         this.published = published != null ? published : true;
+        this.category = category != null ? category : "Programming";
+        this.difficulty = difficulty != null ? difficulty : "Beginner";
     }
 
     public static CourseBuilder builder() {
@@ -69,6 +77,14 @@ public class Course {
         return published;
     }
 
+    public String getCategory() {
+        return category != null ? category : "Programming";
+    }
+
+    public String getDifficulty() {
+        return difficulty != null ? difficulty : "Beginner";
+    }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -93,6 +109,14 @@ public class Course {
         this.published = published;
     }
 
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
+    }
+
     public static class CourseBuilder {
         private Long id;
         private String title;
@@ -100,6 +124,8 @@ public class Course {
         private String description;
         private String thumbnailUrl;
         private Boolean published = true;
+        private String category = "Programming";
+        private String difficulty = "Beginner";
 
         public CourseBuilder id(Long id) {
             this.id = id;
@@ -131,8 +157,18 @@ public class Course {
             return this;
         }
 
+        public CourseBuilder category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        public CourseBuilder difficulty(String difficulty) {
+            this.difficulty = difficulty;
+            return this;
+        }
+
         public Course build() {
-            return new Course(title, slug, description, thumbnailUrl, published);
+            return new Course(title, slug, description, thumbnailUrl, published, category, difficulty);
         }
     }
 }
