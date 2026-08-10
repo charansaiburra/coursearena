@@ -1,5 +1,8 @@
 # Java / Spring Boot
 backend/target/
+backend/data/
+backend/headers.txt
+backend/verify_lesson_api.py
 .mvn/repository/
 *.class
 *.jar
