@@ -49,6 +49,15 @@ public class QuizController {
         return quizService.findQuizById(id);
     }
 
+    @Operation(summary = "Get user's latest attempt for a specific course assessment")
+    @GetMapping("/course/{courseSlug}/my-latest-attempt")
+    public QuizAttemptResponse getLatestCourseAttempt(@PathVariable String courseSlug, Principal principal) {
+        if (principal == null) {
+            return null;
+        }
+        return quizService.getLatestAttemptForCourse(courseSlug, principal.getName());
+    }
+
     @Operation(summary = "Submit a quiz attempt")
     @PostMapping("/{id}/attempt")
     @ResponseStatus(HttpStatus.CREATED)

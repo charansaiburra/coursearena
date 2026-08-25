@@ -1,173 +1,193 @@
-# CourseArena 2.0 MVP
+# CourseArena
 
-CourseArena 2.0 is a production-quality, full-stack learning platform designed for students, software engineers, and job seekers to explore course catalogs, enroll in interactive courses, study text-based lessons, track lesson completion, and view personalized learning analytics via a student dashboard.
-
----
-
-## 🌟 Features & Highlights
-
-- **User Authentication & JWT Security**: Secure registration, login, and bearer JWT token handling.
-- **Course Catalog**: Published course discovery, detail view, search filtering, and slug-based routing.
-- **Course Enrollment**: Idempotent student course enrollment gating access to course materials.
-- **Text-Based Lessons**: Enrolled student lesson viewer with syllabus navigation and progress tracking.
-- **Lesson Completion & Progress**: Real-time lesson marking, idempotent completion, and percentage calculation.
-- **Student Dashboard**: Overview metrics including total enrolled courses, completed lessons, and course progress bars.
-- **Responsive Modern UI**: Modern dark-theme glassmorphism frontend built with React & Vite.
-- **Swagger / OpenAPI 3.0 Documentation**: Live API discovery and JWT Bearer authorization testing interface.
+CourseArena is a full-stack learning and career preparation platform that brings courses, coding practice, assessments, and placement preparation into one application. I built this project to combine structured documentation-style tutorials with hands-on coding environments, quizzes, and placement prep.
 
 ---
 
-## 🚀 Technology Stack
+## Features
 
-### Backend
-- **Language & Runtime**: Java 25
-- **Framework**: Spring Boot 3.5.16
-- **Security**: Spring Security, JWT (io.jsonwebtoken 0.12.7)
-- **Persistence**: Spring Data JPA, Hibernate, H2 Database (Dev), MySQL Connector (Production ready)
-- **API Documentation**: SpringDoc OpenAPI 2.8.17 (Swagger UI)
-- **Testing**: JUnit 5, Spring Security Test, MockMvc (32 Integration Tests)
+- **Course Catalog & Structured Curriculum**: 75 technology courses organized into beginner, intermediate, and advanced topics. Includes reference-depth curricula for core subjects like HTML, CSS, JavaScript, Java, and Python.
+- **Interactive Tutorial Workspace**: 3-column tutorial layout with a syllabus sidebar, in-course keyword search, code snippets, and inline "Try It Yourself" buttons.
+- **Course Progress & Course-Specific Assessments**: Tracks completed lessons per student and provides a course-specific assessment quiz for each course with server-side scoring (70% passing threshold) and answer reviews.
+- **Online Compiler (Monaco + Docker)**: In-browser code editor using Monaco Editor that executes Java and Python code inside isolated, non-networked Docker containers. Supports stdin input, compile errors, runtime error stack traces, and execution timeouts.
+- **Practice Arena**: Dedicated modules for algorithmic coding challenges, SQL query execution, and technical multiple-choice quizzes.
+- **Career Arena & ArenaPro**: Placement preparation mock tests, project interview sessions, and cohort-based learning paths.
+- **CourseArena AI Assistant**: Floating drawer chat assistant that reads current lesson or compiler context to give hints. Includes answer key protection during active quizzes and safe fallback notices when no API key is set.
+- **Authentication & Security**: Student registration, JWT token authentication, BCrypt password hashing, 6-digit verification code password reset, and user data isolation.
+- **Light & Dark Theme**: Toggleable theme with custom CSS variables ensuring readable text contrast across light and dark modes.
+
+---
+
+## Technology Stack
 
 ### Frontend
-- **Framework**: React 18, Vite
-- **Routing**: React Router DOM v6
-- **Styling**: Custom Modern Vanilla CSS (Glassmorphism, Dark Theme Design System, CSS Variables)
-- **Icons**: Lucide React
+- **Framework**: React.js (Vite)
+- **Language**: JavaScript (ES6+)
+- **Code Editor**: `@monaco-editor/react`
+- **Icons & UI**: `lucide-react`, custom CSS design system
+- **Routing**: `react-router-dom`
+
+### Backend
+- **Framework**: Java 21, Spring Boot 3.5
+- **Security**: Spring Security, JWT (`jjwt`), BCrypt
+- **Data Access**: Spring Data JPA, Hibernate ORM
+- **API Docs**: SpringDoc OpenAPI / Swagger UI
+
+### Database & Environment
+- **Database**: H2 (File-based default for local development) / MySQL-compatible schema
+- **Code Sandbox**: Docker Engine (`eclipse-temurin:21-jdk` and `python:3.12-slim` images)
 
 ---
 
-## 📁 Repository Structure
+## Architecture Overview
 
-```text
-coursearena/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                 # GitHub Actions CI workflow
-├── backend/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/coursearena/
-│   │   │   │   ├── auth/          # User entity, JwtService, AuthController
-│   │   │   │   ├── config/        # SecurityConfig, CORS, OpenAPI setup
-│   │   │   │   ├── course/        # Course entity, service, controller
-│   │   │   │   ├── dashboard/     # Student dashboard DTOs, service, controller
-│   │   │   │   ├── enrollment/    # Enrollment entity, service, controller
-│   │   │   │   ├── lesson/        # Lesson entity, service, controller
-│   │   │   │   ├── progress/      # LessonProgress entity, service, controller
-│   │   │   │   └── user/          # UserRepository, CustomUserDetailsService
-│   │   │   └── resources/
-│   │   │       ├── application.yml
-│   │   │       └── data.sql       # H2 dev seed data
-│   │   └── test/java/com/coursearena/ # Integration tests for all modules
-│   └── pom.xml
-├── database/
-│   ├── schema.sql                 # MySQL reference schema
-│   └── seed.sql                   # MySQL initial seed data
-├── frontend/
-│   ├── src/
-│   │   ├── components/            # Navbar, Footer, CourseCard, ProgressBar, ProtectedRoute
-│   │   ├── context/               # AuthContext (JWT & User state management)
-│   │   ├── pages/                 # Courses, CourseDetail, LessonViewer, Dashboard, Login, Register
-│   │   ├── services/              # Centralized API fetch helper
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── .env.example
-│   └── package.json
-├── .gitignore
-└── README.md
+```
+[ React.js Frontend (Vite) ]
+          │  HTTP / REST (JSON + JWT Bearer Header)
+          ▼
+[ Spring Boot Backend (Port 8080) ]
+     ├── Spring Security & JWT Auth Filter
+     ├── Business Logic Services & REST Controllers
+     ├── Spring Data JPA ──► [ H2 / MySQL Database ]
+     ├── Docker Code Execution Service ──► [ Docker Sandbox Containers ]
+     └── OpenAI Service Provider ──► [ AI Provider API ]
 ```
 
 ---
 
-## 🔐 Authentication Flow
+## Project Structure
 
-1. User registers via `POST /api/auth/register` or logs in via `POST /api/auth/login`.
-2. Backend returns JSON with `accessToken` (JWT token) and `user` profile details.
-3. Frontend stores JWT token securely in `localStorage` and attaches `Authorization: Bearer <token>` header to all subsequent API requests.
-4. `GET /api/auth/me` validates the token and restores student session on page reload.
-
----
-
-## 🔌 API Endpoints Summary
-
-### Authentication
-- `POST /api/auth/register`: Register new student account
-- `POST /api/auth/login`: Authenticate student and get JWT token
-- `GET /api/auth/me`: Retrieve current user profile (JWT protected)
-
-### Course Catalog
-- `GET /api/courses`: List published courses
-- `GET /api/courses/{slug}`: Get course details by slug
-
-### Enrollments
-- `GET /api/enrollments`: List current user enrollments (JWT protected)
-- `POST /api/enrollments`: Enroll current user in a course (JWT protected)
-
-### Lessons
-- `GET /api/courses/{slug}/lessons`: List course lessons (Requires enrollment)
-- `GET /api/courses/{slug}/lessons/{lessonId}`: Get lesson detail (Requires enrollment)
-
-### Progress & Dashboard
-- `POST /api/courses/{slug}/lessons/{lessonId}/complete`: Mark lesson completed (Requires enrollment)
-- `GET /api/courses/{slug}/progress`: Get course completion metrics (Requires enrollment)
-- `GET /api/dashboard`: Get comprehensive student dashboard overview (JWT protected)
-
----
-
-## ⚙️ Environment Variables
-
-### Backend Configuration
-- `DB_URL`: JDBC Database URL (Default: H2 file database `jdbc:h2:file:./data/coursearena`)
-- `DB_USERNAME`: Database username (Default: `sa`)
-- `DB_PASSWORD`: Database password (Default: empty)
-- `JWT_SECRET`: Secret key for signing JWT tokens (Must be configured in production)
-- `JWT_EXPIRATION_MS`: Token validity duration in milliseconds (Default: `86400000` = 24 hrs)
-
-### Frontend Configuration
-- `VITE_API_BASE_URL`: Backend API base URL (Default: `http://localhost:8080/api`)
+```
+coursearena/
+├── backend/                        # Spring Boot Application
+│   ├── src/main/java/com/coursearena/
+│   │   ├── ai/                     # AI assistant controller & service
+│   │   ├── arenapro/               # Cohort learning modules
+│   │   ├── auth/                   # JWT auth, security, user details & password reset
+│   │   ├── career/                 # Placement prep mock tests & interviews
+│   │   ├── compiler/               # Online compiler endpoint & DTOs
+│   │   ├── config/                 # SecurityConfig & CORS setup
+│   │   ├── course/                 # Course model, repo & controller
+│   │   ├── enrollment/             # Student enrollment logic
+│   │   ├── lesson/                 # Lesson content & retrieval
+│   │   ├── practice/               # Coding, SQL, MCQ & Assessment engines
+│   │   ├── progress/               # Lesson completion tracking
+│   │   └── user/                   # User entity & repository
+│   ├── src/main/resources/
+│   │   ├── application.yml         # Environment properties
+│   │   └── data.sql                # Initial course catalog & lesson seed data
+│   └── pom.xml                     # Maven dependencies
+├── frontend/                       # React Single Page Application
+│   ├── src/
+│   │   ├── components/             # Reusable UI components & AI drawer
+│   │   ├── context/                # AuthContext & ThemeContext
+│   │   ├── pages/                  # Course, Lesson, Compiler, Practice & Career pages
+│   │   ├── services/               # API fetch helper with JWT header handling
+│   │   ├── App.jsx                 # App routing & layout
+│   │   └── index.css               # Light/Dark design tokens
+│   ├── package.json                # Frontend dependencies
+│   └── vite.config.js              # Vite bundler configuration
+├── database/
+│   └── schema.sql                  # MySQL database schema DDL script
+├── .env.example                    # Safe environment template
+├── .gitignore                      # Git exclusion file
+└── README.md                       # Documentation
+```
 
 ---
 
-## 🛠️ How to Run Locally
+## How to Run Locally
 
-### 1. Run Backend Server
+### Prerequisites
+- **JDK 21** or later installed
+- **Node.js** (v18+) and `npm` installed
+- **Maven** installed (or Maven wrapper)
+- **Docker Desktop** running (required for code execution in the online compiler)
+
+### 1. Run the Backend
 
 ```bash
 cd backend
-mvn clean spring-boot:run
+mvn spring-boot:run
 ```
-- API will be accessible at: `http://localhost:8080/api`
-- Swagger UI Documentation: `http://localhost:8080/swagger-ui.html`
 
-### 2. Run Frontend Web App
+The Spring Boot backend will start at `http://localhost:8080`.
+
+### 2. Run the Frontend
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-- Web Application will be accessible at: `http://localhost:5173`
+
+Open your browser and navigate to `http://localhost:5173`.
 
 ---
 
-## 🧪 Running Tests
+## Online Compiler Architecture
 
-### Backend Test Suite
+Code submitted through the browser IDE is sent to `POST /api/compiler/execute`. The backend `DockerCodeExecutionService`:
+1. Verifies local Docker daemon availability.
+2. Creates a temporary execution workspace directory with code files and optional `input.txt` stdin.
+3. Spawns a non-networked Docker container (`--network none`, `--cpus 1.0`, `-m 256m`) running either JDK 21 or Python 3.12.
+4. Enforces a 10-second timeout limit.
+5. Captures `stdout.txt`, `compile_err.txt`, and `runtime_err.txt`, returning structured output or error stack traces to the frontend.
+
+---
+
+## AI Assistant Configuration
+
+CourseArena includes a floating AI assistant (`CourseArenaAI.jsx`) available across lesson and compiler pages.
+
+- **Configuration**: Set the `AI_API_KEY` environment variable before running the backend.
+  ```bash
+  export AI_API_KEY=your-openai-api-key-here
+  ```
+- **Fallback Handling**: If `AI_API_KEY` is not configured, the backend returns a clear status message (`"CourseArena AI is not configured yet..."`) without outputting fake responses.
+- **Assessment Protection**: The AI service detects active quiz contexts and conceptual hint requests, refusing to reveal direct assessment answer keys.
+
+---
+
+## Authentication & Security
+
+- **JWT Tokens**: Authentication requests (`POST /api/auth/login` and `POST /api/auth/register`) return a signed JWT token stored in client `localStorage`.
+- **Password Hashing**: User passwords are encrypted using `BCryptPasswordEncoder`. Password fields are ignored during JSON serialization (`@JsonIgnore`).
+- **Endpoint Authorization**: Unauthenticated users can view public course catalogs and compiler pages, but enrollment, progress tracking, and assessment submissions require a valid `Bearer` token.
+- **Password Reset**: Generates a 6-digit verification code with a 15-minute expiration timestamp.
+
+---
+
+## Testing & Verification
+
+The application includes automated integration tests and production build scripts.
 
 ```bash
+# Run backend tests
 cd backend
 mvn clean test
-```
 
-### Frontend Build Verification
-
-```bash
+# Run frontend build
 cd frontend
 npm run build
+
+# Verify git diff formatting
+cd ..
+git diff --check
 ```
 
 ---
 
-## 🛠️ CI/CD
+## Known Limitations
 
-Automated testing is configured using GitHub Actions (`.github/workflows/ci.yml`), executing Java 25 Maven tests and Node.js frontend builds on every commit to main/feature branches.
+- **Docker Dependency**: The online compiler relies on a running local Docker daemon. If Docker Desktop is closed, the compiler returns a clear notification to start Docker.
+- **AI Key Dependency**: Live AI responses require a valid OpenAI API key.
+- **Payment Gateway**: Premium cohort enrollment workflows in ArenaPro currently mock payment confirmation.
+
+---
+
+## Future Improvements
+
+- Container pooling to pre-warm Docker containers for faster cold-start compilation times.
+- Additional compiler runtime containers for C, C++, and Go.
+- Real SMTP integration for emailing password reset verification codes.

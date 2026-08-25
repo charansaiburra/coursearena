@@ -180,4 +180,50 @@ class EnrollmentControllerIntegrationTest {
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].courseSlug").value("algorithms-101"));
     }
+
+    @Test
+    void shouldAllowUserToUnenrollFromCourse() throws Exception {
+        User user = userRepository.save(User.builder()
+                .name("Margaret Hamilton")
+                .email("margaret@example.com")
+                .passwordHash(passwordEncoder.encode(TEST_PASSWORD))
+                .build());
+
+        Course course = courseRepository.save(Course.builder()
+                .title("Apollo Software")
+                .slug("apollo-software")
+                .description("Flight software design")
+                .published(true)
+                .build());
+
+        LoginRequest loginRequest = new LoginRequest("margaret@example.com", "Password123!");
+        String loginResponse = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(loginRequest)))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        JsonNode loginJson = objectMapper.readTree(loginResponse);
+        String token = loginJson.get("accessToken").asText();
+
+        // Enroll
+        mockMvc.perform(post("/api/enrollments")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new com.coursearena.enrollment.dto.CreateEnrollmentRequest("apollo-software"))))
+                .andExpect(status().isCreated());
+
+        // Unenroll
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/enrollments/course/apollo-software")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isNoContent());
+
+        // Verify enrollments list is now empty
+        mockMvc.perform(get("/api/enrollments")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(0)));
+    }
 }

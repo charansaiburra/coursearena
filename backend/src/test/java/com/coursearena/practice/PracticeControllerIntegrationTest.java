@@ -34,6 +34,10 @@ import com.coursearena.user.User;
 import com.coursearena.user.UserRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.coursearena.course.Course;
+import com.coursearena.course.CourseRepository;
+import com.coursearena.enrollment.Enrollment;
+import com.coursearena.enrollment.EnrollmentRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -51,6 +55,12 @@ class PracticeControllerIntegrationTest {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private CourseRepository courseRepository;
+
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
 
     @Autowired
     private CodingProblemRepository codingProblemRepository;
@@ -74,6 +84,8 @@ class PracticeControllerIntegrationTest {
     void setUp() {
         quizAttemptRepository.deleteAll();
         quizRepository.deleteAll();
+        enrollmentRepository.deleteAll();
+        courseRepository.deleteAll();
         codingProblemRepository.deleteAll();
         sqlProblemRepository.deleteAll();
         mcqQuestionRepository.deleteAll();
@@ -150,6 +162,16 @@ class PracticeControllerIntegrationTest {
                 .email("ada@example.com")
                 .passwordHash(passwordEncoder.encode(TEST_PASSWORD))
                 .build());
+
+        Course course = courseRepository.save(Course.builder()
+                .title("Java Fundamentals")
+                .slug("java-fundamentals")
+                .description("Java course")
+                .category("Programming")
+                .difficulty("Beginner")
+                .published(true)
+                .build());
+        enrollmentRepository.save(new Enrollment(user, course));
 
         Quiz quiz = new Quiz("Java Core Quiz", "java-fundamentals", "Test Java");
         QuizQuestion q1 = new QuizQuestion(quiz, "Q1?", "A", "B", "C", "D", "B", "Exp 1", 1);

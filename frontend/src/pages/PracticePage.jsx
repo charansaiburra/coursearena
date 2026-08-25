@@ -83,7 +83,7 @@ export const PracticePage = () => {
             <Sparkles size={14} /> CourseArena Practice Arena
           </div>
 
-          <h1 style={{ fontSize: '2.75rem', fontWeight: 800, color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: '2.75rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             PRACTICE <span style={{ color: 'var(--accent-orange)' }}>ARENA</span>
           </h1>
 
@@ -106,7 +106,7 @@ export const PracticePage = () => {
         />
 
         {!token ? (
-          <div className="ca-card" style={{ padding: '1.75rem', textAlign: 'center', backgroundColor: '#0B0B0B' }}>
+          <div className="ca-card" style={{ padding: '1.75rem', textAlign: 'center', backgroundColor: 'var(--bg-secondary)' }}>
             <UserCheck size={32} style={{ color: 'var(--accent-orange)', marginBottom: '0.5rem' }} />
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', marginBottom: '1rem' }}>
               Sign in to track your practice progress, saved scores, and quiz history.
@@ -121,35 +121,35 @@ export const PracticePage = () => {
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '1.25rem'
           }}>
-            <div className="ca-card" style={{ padding: '1.25rem', backgroundColor: '#0B0B0B', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="ca-card" style={{ padding: '1.25rem', backgroundColor: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div style={{ padding: '0.75rem', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--accent-orange-light)', color: 'var(--accent-orange)' }}>
                 <Trophy size={24} />
               </div>
               <div>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Quiz Attempts</span>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FFFFFF' }}>{stats ? stats.quizAttempts : 0}</h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>{stats ? stats.quizAttempts : 0}</h3>
               </div>
             </div>
 
-            <div className="ca-card" style={{ padding: '1.25rem', backgroundColor: '#0B0B0B', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="ca-card" style={{ padding: '1.25rem', backgroundColor: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div style={{ padding: '0.75rem', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--accent-orange-light)', color: 'var(--accent-orange)' }}>
                 <Activity size={24} />
               </div>
               <div>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Average Quiz Score</span>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FFFFFF' }}>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   {stats ? `${stats.averageQuizScorePercentage}%` : '0%'}
                 </h3>
               </div>
             </div>
 
-            <div className="ca-card" style={{ padding: '1.25rem', backgroundColor: '#0B0B0B', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ padding: '0.75rem', borderRadius: 'var(--radius-sm)', backgroundColor: '#171717', color: 'var(--text-secondary)' }}>
+            <div className="ca-card" style={{ padding: '1.25rem', backgroundColor: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ padding: '0.75rem', borderRadius: 'var(--radius-sm)', backgroundColor: 'var(--bg-card)', color: 'var(--text-secondary)' }}>
                 <Code size={24} />
               </div>
               <div>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Problems Solved</span>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FFFFFF' }}>0</h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>0</h3>
               </div>
             </div>
           </div>
@@ -196,7 +196,7 @@ export const PracticePage = () => {
                 </div>
 
                 <div>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.5rem' }}>
+                  <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                     {item.title}
                   </h3>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>

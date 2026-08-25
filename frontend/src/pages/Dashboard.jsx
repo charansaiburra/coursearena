@@ -66,7 +66,7 @@ export const Dashboard = () => {
           <span className="badge badge-orange" style={{ marginBottom: '0.5rem' }}>
             <Sparkles size={14} /> Student Dashboard
           </span>
-          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             Welcome back, {user ? user.name : 'Student'}! 👋
           </h1>
           <p style={{ color: 'var(--accent-orange)', fontSize: '0.95rem', fontStyle: 'italic', fontWeight: 600, marginTop: '0.25rem' }}>
@@ -105,7 +105,7 @@ export const Dashboard = () => {
               <BookOpen size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {totalEnrolledCourses}
           </div>
         </div>
@@ -121,7 +121,7 @@ export const Dashboard = () => {
               height: '36px',
               borderRadius: 'var(--radius-sm)',
               backgroundColor: 'rgba(16, 185, 129, 0.12)',
-              color: '#34D399',
+              color: 'var(--success)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -129,7 +129,7 @@ export const Dashboard = () => {
               <CheckCircle size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {totalCompletedLessons}
           </div>
         </div>
@@ -153,7 +153,7 @@ export const Dashboard = () => {
               <TrendingUp size={18} />
             </div>
           </div>
-          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+          <div style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {overallPercentage}%
           </div>
         </div>
@@ -188,7 +188,7 @@ export const Dashboard = () => {
                   key={c.id || slug}
                   style={{
                     padding: '1.25rem',
-                    backgroundColor: 'var(--bg-black)',
+                    backgroundColor: 'var(--bg-secondary)',
                     border: '1px solid var(--border-color)',
                     borderRadius: 'var(--radius-sm)',
                     display: 'grid',
@@ -198,7 +198,7 @@ export const Dashboard = () => {
                   }}
                 >
                   <div>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#FFFFFF' }}>{title}</h3>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>{title}</h3>
                     <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                       {completed} of {total} lessons completed
                     </p>

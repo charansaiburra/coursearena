@@ -1,10 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, ArrowRight, CheckCircle, Clock, Layers } from 'lucide-react';
+import { BookOpen, ArrowRight, CheckCircle, Trash2, Layers, Award } from 'lucide-react';
 import ProgressBar from './ProgressBar';
 
-export const CourseCard = ({ course, isEnrolled = false, progress = null }) => {
-  const { title, slug, description, thumbnailUrl, category = 'Core Engineering', difficulty = 'Beginner' } = course;
+export const CourseCard = ({ course, isEnrolled = false, progress = null, onUnenroll = null }) => {
+  const {
+    title,
+    slug,
+    description,
+    thumbnailUrl,
+    category = 'Core Engineering',
+    difficulty = 'Beginner',
+    lessonsCount = 0
+  } = course;
+
+  const totalLessons = lessonsCount || (course.lessons ? course.lessons.length : 0);
 
   return (
     <div className="ca-card" style={{
@@ -17,7 +27,7 @@ export const CourseCard = ({ course, isEnrolled = false, progress = null }) => {
       <div style={{
         height: '140px',
         width: '100%',
-        backgroundColor: '#0B0B0B',
+        backgroundColor: 'var(--bg-secondary)',
         borderBottom: '1px solid var(--border-color)',
         display: 'flex',
         alignItems: 'center',
@@ -47,8 +57,11 @@ export const CourseCard = ({ course, isEnrolled = false, progress = null }) => {
           position: 'absolute',
           bottom: '10px',
           left: '10px',
-        }} className="badge badge-gray">
-          {category}
+          display: 'flex',
+          gap: '0.4rem'
+        }}>
+          <span className="badge badge-gray">{category}</span>
+          <span className="badge badge-blue">{difficulty}</span>
         </div>
       </div>
 
@@ -68,19 +81,44 @@ export const CourseCard = ({ course, isEnrolled = false, progress = null }) => {
           {description}
         </p>
 
+        {/* Specs row: Lesson Count */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+          <Layers size={14} style={{ color: 'var(--accent-orange)' }} />
+          <span>{totalLessons > 0 ? `${totalLessons} Structured Lessons` : 'Core Engineering Curriculum'}</span>
+        </div>
+
         {isEnrolled && progress && (
-          <div style={{ marginTop: '0.4rem' }}>
+          <div style={{ marginTop: '0.2rem' }}>
             <ProgressBar percentage={progress.completionPercentage} showLabel={true} />
           </div>
         )}
 
         {/* Footer CTA */}
-        <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #262626' }}>
+        <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
           {isEnrolled ? (
-            <Link to={`/courses/${slug}/lessons`} className="btn btn-primary" style={{ width: '100%' }}>
-              <span>Continue Learning</span>
-              <ArrowRight size={16} />
-            </Link>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <Link to={`/courses/${slug}/lessons`} className="btn btn-primary" style={{ flex: 1 }}>
+                <span>Continue</span>
+                <ArrowRight size={16} />
+              </Link>
+
+              {onUnenroll && (
+                <button
+                  onClick={() => onUnenroll(course)}
+                  className="btn btn-secondary"
+                  style={{
+                    padding: '0.75rem',
+                    color: 'var(--danger)',
+                    borderColor: 'rgba(239, 68, 68, 0.3)',
+                    backgroundColor: 'transparent'
+                  }}
+                  title="Remove Course / Unenroll"
+                  aria-label="Remove Course from My Learning"
+                >
+                  <Trash2 size={16} />
+                </button>
+              )}
+            </div>
           ) : (
             <Link to={`/courses/${slug}`} className="btn btn-secondary" style={{ width: '100%' }}>
               <span>View Course</span>

@@ -48,12 +48,11 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
-  const register = async (name, email, password) => {
+  const register = async (name, email, password, agreeToTerms = true) => {
     const data = await apiFetch('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, agreeToTerms }),
     });
-    // Auto-login after registration or require login
     return data;
   };
 

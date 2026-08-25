@@ -48,12 +48,12 @@ export const LearningPathCard = ({ path }) => {
       {steps.length > 0 && (
         <div style={{
           padding: '1rem',
-          backgroundColor: 'var(--bg-black)',
+          backgroundColor: 'var(--bg-secondary)',
           border: '1px solid var(--border-color)',
           borderRadius: 'var(--radius-sm)',
           marginBottom: '1.25rem'
         }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-orange)', uppercase: 'true', display: 'block', marginBottom: '0.5rem' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-orange)', textTransform: 'uppercase', display: 'block', marginBottom: '0.5rem' }}>
             LEARNING SEQUENCE
           </span>
           <div style={{
@@ -68,10 +68,10 @@ export const LearningPathCard = ({ path }) => {
               <React.Fragment key={idx}>
                 <span style={{
                   padding: '0.2rem 0.5rem',
-                  backgroundColor: '#1F1F1F',
+                  backgroundColor: 'var(--bg-card)',
                   borderRadius: 'var(--radius-sm)',
                   fontWeight: 600,
-                  color: '#FFFFFF'
+                  color: 'var(--text-primary)'
                 }}>
                   {step}
                 </span>

@@ -10,5 +10,6 @@ import com.coursearena.user.User;
 @Repository
 public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> {
     List<QuizAttempt> findByUserOrderByCompletedAtDesc(User user);
+    List<QuizAttempt> findByUserAndQuizOrderByCompletedAtDesc(User user, Quiz quiz);
     long countByUser(User user);
 }

@@ -47,7 +47,7 @@ class AuthControllerIntegrationTest {
 
     @Test
     void registerShouldCreateUserAndReturnJwt() throws Exception {
-        RegisterRequest request = new RegisterRequest("Ada Lovelace", "ada@example.com", "Password123!");
+        RegisterRequest request = new RegisterRequest("Ada Lovelace", "ada@example.com", "Password123!", true);
 
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -58,6 +58,37 @@ class AuthControllerIntegrationTest {
                 .andExpect(jsonPath("$.name").value("Ada Lovelace"));
 
         assertThat(userRepository.findByEmail("ada@example.com")).isPresent();
+    }
+
+    @Test
+    void registerShouldFailWhenTermsNotAccepted() throws Exception {
+        RegisterRequest request = new RegisterRequest("Ada Lovelace", "ada_noterms@example.com", "Password123!", false);
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest());
+
+        assertThat(userRepository.findByEmail("ada_noterms@example.com")).isEmpty();
+    }
+
+    @Test
+    void duplicateRegistrationShouldFailWithConflictAndNotDuplicateUser() throws Exception {
+        RegisterRequest request1 = new RegisterRequest("Ada Lovelace", "ada_dup@example.com", "Password123!", true);
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request1)))
+                .andExpect(status().isCreated());
+
+        RegisterRequest request2 = new RegisterRequest("Ada Copycat", "ada_dup@example.com", "Password456!", true);
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request2)))
+                .andExpect(status().isConflict());
+
+        assertThat(userRepository.findAll().stream().filter(u -> "ada_dup@example.com".equals(u.getEmail())).count()).isEqualTo(1);
     }
 
     @Test

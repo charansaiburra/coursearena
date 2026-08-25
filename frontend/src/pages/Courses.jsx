@@ -177,7 +177,7 @@ export const Courses = () => {
             <Sparkles size={14} /> Official Platform Tagline
           </div>
 
-          <h1 style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1.15, color: '#FFFFFF' }}>
+          <h1 style={{ fontSize: '3rem', fontWeight: 800, lineHeight: 1.15, color: 'var(--text-primary)' }}>
             COURSE<span style={{ color: 'var(--accent-orange)' }}>ARENA</span>
           </h1>
 
@@ -216,7 +216,7 @@ export const Courses = () => {
                 <div key={enrollment.id} className="ca-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   <div>
                     <span className="badge badge-orange" style={{ marginBottom: '0.4rem' }}>Active Course</span>
-                    <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF' }}>{enrollment.courseTitle}</h3>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>{enrollment.courseTitle}</h3>
                   </div>
 
                   {prog && <ProgressBar percentage={prog.completionPercentage} showLabel={true} />}
@@ -313,7 +313,7 @@ export const Courses = () => {
                   style={{
                     padding: '0.3rem 0.75rem',
                     borderRadius: 'var(--radius-sm)',
-                    backgroundColor: selectedDifficulty === diff ? '#262626' : 'transparent',
+                    backgroundColor: selectedDifficulty === diff ? 'var(--bg-secondary)' : 'transparent',
                     color: selectedDifficulty === diff ? 'var(--accent-orange)' : 'var(--text-muted)',
                     border: 'none',
                     fontWeight: 600,
@@ -336,7 +336,7 @@ export const Courses = () => {
                   style={{
                     padding: '0.25rem 0.6rem',
                     borderRadius: 'var(--radius-sm)',
-                    backgroundColor: sortBy === s ? '#262626' : 'transparent',
+                    backgroundColor: sortBy === s ? 'var(--bg-secondary)' : 'transparent',
                     color: sortBy === s ? 'var(--accent-orange)' : 'var(--text-muted)',
                     border: 'none',
                     fontWeight: 600,
@@ -415,7 +415,7 @@ export const Courses = () => {
           justifyContent: 'center',
           gap: '0.75rem',
           padding: '1.5rem',
-          backgroundColor: 'var(--bg-black)',
+          backgroundColor: 'var(--bg-secondary)',
           border: '1px solid var(--border-color)',
           borderRadius: 'var(--radius-md)'
         }}>
@@ -426,12 +426,12 @@ export const Courses = () => {
             <React.Fragment key={idx}>
               <div style={{
                 padding: '0.6rem 1.1rem',
-                backgroundColor: '#1F1F1F',
+                backgroundColor: 'var(--bg-card)',
                 border: '1px solid var(--accent-orange)',
                 borderRadius: 'var(--radius-sm)',
                 fontWeight: 700,
                 fontSize: '0.95rem',
-                color: '#FFFFFF'
+                color: 'var(--text-primary)'
               }}>
                 {step}
               </div>

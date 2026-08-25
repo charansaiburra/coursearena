@@ -27,6 +27,10 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
+import com.coursearena.auth.dto.ForgotPasswordRequest;
+import com.coursearena.auth.dto.ResetPasswordRequest;
+import com.coursearena.auth.dto.VerifyResetCodeRequest;
+
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Authentication", description = "Authentication and current-user operations")
@@ -36,22 +40,29 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final PasswordResetService passwordResetService;
 
     public AuthController(UserRepository userRepository,
                           PasswordEncoder passwordEncoder,
                           JwtService jwtService,
-                          AuthenticationManager authenticationManager) {
+                          AuthenticationManager authenticationManager,
+                          PasswordResetService passwordResetService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.authenticationManager = authenticationManager;
+        this.passwordResetService = passwordResetService;
     }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public AuthResponse register(@Valid @RequestBody RegisterRequest request) {
+        if (Boolean.FALSE.equals(request.agreeToTerms())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You must accept the Terms & Conditions and Privacy Policy to register");
+        }
+
         if (userRepository.existsByEmail(request.email())) {
-            throw new IllegalArgumentException("Email already registered");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
         }
 
         User user = User.builder()
@@ -61,7 +72,11 @@ public class AuthController {
                 .active(true)
                 .build();
 
-        userRepository.save(user);
+        try {
+            userRepository.save(user);
+        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
+        }
 
         String token = jwtService.generateToken(user.getEmail(), Map.of("name", user.getName()));
         return new AuthResponse(token, "Bearer", user.getEmail(), user.getName());
@@ -82,6 +97,27 @@ public class AuthController {
 
         String token = jwtService.generateToken(user.getEmail(), Map.of("name", user.getName()));
         return new AuthResponse(token, "Bearer", user.getEmail(), user.getName());
+    }
+
+    @Operation(summary = "Request password reset verification code")
+    @PostMapping("/forgot-password")
+    public Map<String, String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        passwordResetService.requestResetCode(request.email());
+        return Map.of("message", "If an account exists with this email, a 6-digit verification code has been sent.");
+    }
+
+    @Operation(summary = "Verify password reset 6-digit code")
+    @PostMapping("/verify-reset-code")
+    public Map<String, Object> verifyResetCode(@Valid @RequestBody VerifyResetCodeRequest request) {
+        boolean valid = passwordResetService.verifyCode(request.email(), request.code());
+        return Map.of("valid", valid, "message", "Verification code confirmed successfully.");
+    }
+
+    @Operation(summary = "Reset user password with verification code")
+    @PostMapping("/reset-password")
+    public Map<String, String> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        passwordResetService.resetPassword(request.email(), request.code(), request.newPassword());
+        return Map.of("message", "Your password has been updated successfully. Please sign in with your new password.");
     }
 
     @Operation(summary = "Get current authenticated user", security = @SecurityRequirement(name = "bearerAuth"))

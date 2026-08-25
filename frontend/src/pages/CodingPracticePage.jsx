@@ -110,15 +110,15 @@ export const CodingPracticePage = () => {
               <span className="badge badge-gray">{currentProblem.difficulty}</span>
             </div>
 
-            <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFFFFF' }}>{currentProblem.title}</h1>
+            <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)' }}>{currentProblem.title}</h1>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>{currentProblem.description}</p>
 
-            <div style={{ padding: '1rem', backgroundColor: '#0B0B0B', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
               <h4 style={{ fontSize: '0.9rem', color: 'var(--accent-orange)', marginBottom: '0.4rem' }}>Constraints</h4>
               <pre style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>{currentProblem.constraintsText}</pre>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#0B0B0B', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
               <h4 style={{ fontSize: '0.9rem', color: 'var(--accent-orange)', marginBottom: '0.4rem' }}>Sample Input & Output</h4>
               <div style={{ fontSize: '0.85rem', fontFamily: 'monospace' }}>
                 <p><strong>Input:</strong> {currentProblem.sampleInput}</p>
@@ -126,7 +126,7 @@ export const CodingPracticePage = () => {
               </div>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#0B0B0B', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
               <h4 style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Explanation</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{currentProblem.explanation}</p>
             </div>
@@ -135,7 +135,7 @@ export const CodingPracticePage = () => {
           {/* Code Workspace Editor */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#FFFFFF' }}>Code Editor</h3>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>Code Editor</h3>
               <select
                 className="form-input"
                 style={{ width: 'auto', padding: '0.3rem 0.75rem', fontSize: '0.85rem' }}
@@ -153,8 +153,8 @@ export const CodingPracticePage = () => {
               style={{
                 fontFamily: 'monospace',
                 fontSize: '0.9rem',
-                backgroundColor: '#0B0B0B',
-                color: '#F97316',
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--accent-orange)',
                 padding: '1rem',
                 lineHeight: 1.5
               }}
@@ -178,9 +178,9 @@ export const CodingPracticePage = () => {
                     ? '1px solid #10B981'
                     : '1px solid var(--accent-orange)',
                 color: executionResult.status === 'DOCKER_REQUIRED'
-                  ? '#F87171'
+                  ? 'var(--danger)'
                   : executionResult.passed
-                    ? '#34D399'
+                    ? 'var(--success)'
                     : 'var(--accent-orange)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', fontWeight: 700 }}>
@@ -210,7 +210,7 @@ export const CodingPracticePage = () => {
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '1rem', marginTop: 'auto' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', marginTop: 'auto', flexWrap: 'wrap' }}>
               <button onClick={handleRunCode} disabled={executing} className="btn btn-secondary" style={{ flex: 1 }}>
                 <Play size={16} /> {executing ? 'Running...' : 'Run Code'}
               </button>
@@ -218,6 +218,10 @@ export const CodingPracticePage = () => {
               <button onClick={handleSubmitSolution} disabled={executing} className="btn btn-primary" style={{ flex: 1 }}>
                 <Terminal size={16} /> {executing ? 'Submitting...' : 'Submit Solution'}
               </button>
+
+              <Link to={`/compiler?lang=${selectedLanguage}`} className="btn btn-secondary" style={{ flex: 1, textDecoration: 'none' }}>
+                <Code size={16} /> Open in Compiler
+              </Link>
             </div>
           </div>
         </div>
@@ -284,7 +288,7 @@ export const CodingPracticePage = () => {
             </div>
 
             <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.4rem' }}>{prob.title}</h3>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>{prob.title}</h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>{prob.description.substring(0, 100)}...</p>
             </div>
 

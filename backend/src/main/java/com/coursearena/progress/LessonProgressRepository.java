@@ -18,4 +18,6 @@ public interface LessonProgressRepository extends JpaRepository<LessonProgress, 
     List<LessonProgress> findByEnrollmentUserEmailAndEnrollmentCourseSlug(String userEmail, String courseSlug);
 
     long countByEnrollmentId(Long enrollmentId);
+
+    void deleteByEnrollmentId(Long enrollmentId);
 }

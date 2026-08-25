@@ -75,20 +75,20 @@ export const SqlPracticePage = () => {
               <span className="badge badge-gray">{currentProblem.difficulty}</span>
             </div>
 
-            <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFFFFF' }}>{currentProblem.title}</h1>
+            <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-primary)' }}>{currentProblem.title}</h1>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>{currentProblem.description}</p>
 
-            <div style={{ padding: '1rem', backgroundColor: '#0B0B0B', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
               <h4 style={{ fontSize: '0.9rem', color: 'var(--accent-orange)', marginBottom: '0.4rem' }}>Database Schema</h4>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>{currentProblem.schemaDescription}</p>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#0B0B0B', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
               <h4 style={{ fontSize: '0.9rem', color: 'var(--accent-orange)', marginBottom: '0.4rem' }}>Sample Table Data</h4>
               <pre style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontFamily: 'monospace' }}>{currentProblem.sampleTables}</pre>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#0B0B0B', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
+            <div style={{ padding: '1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}>
               <h4 style={{ fontSize: '0.9rem', color: 'var(--accent-orange)', marginBottom: '0.4rem' }}>Expected Task</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{currentProblem.expectedTask}</p>
             </div>
@@ -96,7 +96,7 @@ export const SqlPracticePage = () => {
 
           {/* SQL Query Editor & Output */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#FFFFFF' }}>SQL Query Editor</h3>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>SQL Query Editor</h3>
 
             <textarea
               rows={12}
@@ -104,8 +104,8 @@ export const SqlPracticePage = () => {
               style={{
                 fontFamily: 'monospace',
                 fontSize: '0.9rem',
-                backgroundColor: '#0B0B0B',
-                color: '#F97316',
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--accent-orange)',
                 padding: '1rem',
                 lineHeight: 1.5
               }}
@@ -129,9 +129,9 @@ export const SqlPracticePage = () => {
                     ? '1px solid #10B981'
                     : '1px solid var(--accent-orange)',
                 color: executionResult.status === 'FORBIDDEN_STATEMENT'
-                  ? '#F87171'
+                  ? 'var(--danger)'
                   : executionResult.status === 'CORRECT'
-                    ? '#34D399'
+                    ? 'var(--success)'
                     : 'var(--accent-orange)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', fontWeight: 700 }}>
@@ -161,9 +161,9 @@ export const SqlPracticePage = () => {
                   <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', fontFamily: 'monospace' }}>
                       <thead>
-                        <tr style={{ backgroundColor: '#171717', borderBottom: '1px solid var(--border-color)' }}>
+                        <tr style={{ backgroundColor: 'var(--bg-card)', borderBottom: '1px solid var(--border-color)' }}>
                           {Object.keys(executionResult.result[0]).map(col => (
-                            <th key={col} style={{ padding: '0.4rem 0.6rem', textAlign: 'left', color: '#FFFFFF' }}>{col}</th>
+                            <th key={col} style={{ padding: '0.4rem 0.6rem', textAlign: 'left', color: 'var(--text-primary)' }}>{col}</th>
                           ))}
                         </tr>
                       </thead>
@@ -221,7 +221,7 @@ export const SqlPracticePage = () => {
             </div>
 
             <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.4rem' }}>{prob.title}</h3>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>{prob.title}</h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.5 }}>{prob.description}</p>
             </div>
 

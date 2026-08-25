@@ -11,13 +11,29 @@ import CodingPracticePage from './pages/CodingPracticePage';
 import SqlPracticePage from './pages/SqlPracticePage';
 import McqPracticePage from './pages/McqPracticePage';
 import QuizPracticePage from './pages/QuizPracticePage';
+import CompilerPage from './pages/CompilerPage';
 import CareerArenaPage from './pages/CareerArenaPage';
+import CareerCategoryPage from './pages/CareerCategoryPage';
+import CareerCompanyPage from './pages/CareerCompanyPage';
+import CareerMockTestsPage from './pages/CareerMockTestsPage';
+import CareerProgressPage from './pages/CareerProgressPage';
+import ProjectInterviewPage from './pages/ProjectInterviewPage';
+import InterviewSessionPage from './pages/InterviewSessionPage';
+import CareerAttemptsPage from './pages/CareerAttemptsPage';
 import CourseDetail from './pages/CourseDetail';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import TermsPage from './pages/TermsPage';
+import PrivacyPage from './pages/PrivacyPage';
 import MyCourses from './pages/MyCourses';
 import LessonViewer from './pages/LessonViewer';
 import Dashboard from './pages/Dashboard';
+import ArenaProPage from './pages/ArenaProPage';
+import ArenaProDetail from './pages/ArenaProDetail';
+import ArenaProDashboard from './pages/ArenaProDashboard';
+
+import CourseArenaAI from './components/CourseArenaAI';
 
 function App() {
   return (
@@ -28,6 +44,8 @@ function App() {
           <Route path="/" element={<Courses />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/learning-paths" element={<LearningPaths />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
 
           {/* Practice Arena Routes */}
           <Route path="/practice" element={<PracticePage />} />
@@ -39,10 +57,38 @@ function App() {
           <Route path="/practice/quiz" element={<QuizPracticePage />} />
           <Route path="/practice/quiz/:quizId" element={<QuizPracticePage />} />
 
-          <Route path="/career-arena" element={<CareerArenaPage />} />
-          <Route path="/courses/:slug" element={<CourseDetail />} />
+          {/* Online Compiler Route */}
+          <Route path="/compiler" element={<CompilerPage />} />
+
+          {/* Career Arena V3 Routes */}
+          <Route path="/career" element={<CareerArenaPage />} />
+          <Route path="/career/category/:category" element={<CareerCategoryPage />} />
+          <Route path="/career/company/:company" element={<CareerCompanyPage />} />
+          <Route path="/career/mock-tests" element={<CareerMockTestsPage />} />
+          <Route path="/career/progress" element={<CareerProgressPage />} />
+          <Route path="/career/project-interview" element={<ProjectInterviewPage />} />
+          <Route path="/career/interview-session" element={<InterviewSessionPage />} />
+          <Route path="/career/attempts" element={<CareerAttemptsPage />} />
+
+          {/* ArenaPro Routes */}
+          <Route path="/arenapro" element={<ArenaProPage />} />
+          <Route path="/arenapro/courses/:id" element={<ArenaProDetail />} />
+          <Route
+            path="/arenapro/dashboard"
+            element={
+              <ProtectedRoute>
+                <ArenaProDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Auth Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+
+          {/* Course Details */}
+          <Route path="/courses/:slug" element={<CourseDetail />} />
 
           {/* Protected Routes */}
           <Route
@@ -75,6 +121,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
+      <CourseArenaAI />
     </div>
   );
 }
